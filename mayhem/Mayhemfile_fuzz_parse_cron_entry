@@ -1,0 +1,12 @@
+project: savantenvs/pg_cron
+target: fuzz_parse_cron_entry
+
+cmds:
+  - cmd: /mayhem/fuzz_parse_cron_entry
+    libfuzzer: true
+    timeout: 5
+    dictionary: /mayhem/mayhem/fuzz_parse_cron_entry/fuzz_parse_cron_entry.dict
+
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/fuzz_parse_cron_entry/testsuite
